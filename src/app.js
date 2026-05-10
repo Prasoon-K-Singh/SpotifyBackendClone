@@ -9,6 +9,6 @@ app.use(express.json()); //to get data in req.body
 app.use(cookieParser()); //to set and get data from cookies
 
 app.use("/api/auth", authRouters);
-app.use("/api/auth", musicRouters);
+app.use("/api/music", musicRouters);
 
 export default app;
