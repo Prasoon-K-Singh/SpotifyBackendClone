@@ -12,7 +12,7 @@ export async function register(req, res) {
   });
 
   if (isUserAlreadyExists) {
-    res.status(409).json({
+    return res.status(409).json({
       message: "Username or email already exists",
     });
   }
@@ -34,7 +34,12 @@ export async function register(req, res) {
     config.JWT_SECRET,
   );
 
-  res.cookie("token", token);
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+  });
 
   res.status(201).json({
     message: "User registered successfully",
@@ -76,7 +81,12 @@ export async function login(req, res) {
     config.JWT_SECRET,
   );
 
-  res.cookie("token", token);
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+  });
 
   res.status(200).json({
     message: "User logged in successfully",
